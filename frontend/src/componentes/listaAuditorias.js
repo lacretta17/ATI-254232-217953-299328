@@ -18,7 +18,7 @@ export default function ListaAuditorias({ modo = "auditor", logout }) {
 
   const cargarEmpresas = async () => {
     try {
-      const res = await fetch("http://localhost:3001/api/empresas", {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/empresas`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -45,8 +45,8 @@ export default function ListaAuditorias({ modo = "auditor", logout }) {
 
       const endpoint =
         modo === "admin"
-          ? "http://localhost:3001/api/auditorias/todas"
-          : "http://localhost:3001/api/auditorias/mias";
+          ? `${process.env.REACT_APP_API_URL}/api/auditorias/todas`
+          : `${process.env.REACT_APP_API_URL}/api/auditorias/mias`;
 
       const params = new URLSearchParams();
 
@@ -103,8 +103,8 @@ export default function ListaAuditorias({ modo = "auditor", logout }) {
 
     const endpoint =
       modo === "admin"
-        ? "http://localhost:3001/api/auditorias/todas"
-        : "http://localhost:3001/api/auditorias/mias";
+        ? `${process.env.REACT_APP_API_URL}/api/auditorias/todas`
+        : `${process.env.REACT_APP_API_URL}/api/auditorias/mias`;
 
     const res = await fetch(endpoint, {
       headers: {

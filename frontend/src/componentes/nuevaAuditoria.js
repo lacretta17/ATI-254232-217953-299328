@@ -43,7 +43,7 @@ export default function NuevaAuditoria() {
   const cargarPlantillas = async () => {
     try {
       const res = await fetch(
-        "http://localhost:3001/api/auditorias/plantillas",
+        `${process.env.REACT_APP_API_URL}/api/auditorias/plantillas`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -65,7 +65,7 @@ export default function NuevaAuditoria() {
 
   const cargarEmpresas = async () => {
     try {
-      const res = await fetch("http://localhost:3001/api/empresas", {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/empresas`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -103,7 +103,7 @@ export default function NuevaAuditoria() {
 
     try {
       const res = await fetch(
-        `http://localhost:3001/api/auditorias/plantillas/${plantilla.id}/criterios`,
+        `${process.env.REACT_APP_API_URL}/api/auditorias/plantillas/${plantilla.id}/criterios`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -144,7 +144,7 @@ export default function NuevaAuditoria() {
     }
 
     try {
-      const auditoriaRes = await fetch("http://localhost:3001/api/auditorias", {
+      const auditoriaRes = await fetch(`${process.env.REACT_APP_API_URL}/api/auditorias`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -191,7 +191,7 @@ export default function NuevaAuditoria() {
           : 0;
 
       const respuestasRes = await fetch(
-        `http://localhost:3001/api/auditorias/${auditoriaId}/respuestas`,
+        `${process.env.REACT_APP_API_URL}/api/auditorias/${auditoriaId}/respuestas`,
         {
           method: "POST",
           headers: {
